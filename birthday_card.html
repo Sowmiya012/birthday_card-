@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neon Cyberpunk Birthday</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+      body {
+          margin: 0;
+          font-family: 'Arial', sans-serif;
+          background: url('https://i.postimg.cc/7YGXSNCy/RAHUL.jpg') no-repeat center center fixed;
+         background-size: contain;
+         background-repeat: no-repeat;
+         background-position: center;
+         background-color: black; /* fills empty sides */
+         color: white;
+         display: flex;
+         justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        overflow: hidden;
+        }
+        
+        .container {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            padding: 20px;
+        }
+        
+        .card {
+            position: relative;
+            background-color: rgba(10, 10, 20, 0.8);
+            border: 1px solid rgba(0, 251, 255, 0.2);
+            border-radius: 10px;
+            padding: 40px;
+            box-shadow: 0 0 20px rgba(0, 251, 255, 0.2),
+                        0 0 40px rgba(255, 0, 128, 0.2);
+            overflow: hidden;
+            text-align: center;
+        }
+        
+        .card::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            z-index: -1;
+            background: linear-gradient(45deg, #ff0080, #00fbff, #ff0080, #00fbff);
+            background-size: 400%;
+            border-radius: 10px;
+            animation: glowing 20s linear infinite;
+        }
+        
+        @keyframes glowing {
+            0% {
+                background-position: 0 0;
+            }
+            50% {
+                background-position: 400% 0;
+            }
+            100% {
+                background-position: 0 0;
+            }
+        }
+        
+        .crown {
+            font-size: 50px;
+            color: gold;
+            text-shadow: 0 0 10px yellow, 
+                         0 0 20px orange,
+                         0 0 30px gold;
+            margin-bottom: 20px;
+            animation: crown-pulse 2s infinite alternate;
+        }
+        
+        @keyframes crown-pulse {
+            0% {
+                transform: scale(1);
+                text-shadow: 0 0 10px yellow, 
+                             0 0 20px orange;
+            }
+            100% {
+                transform: scale(1.1);
+                text-shadow: 0 0 15px yellow, 
+                             0 0 30px orange,
+                             0 0 40px gold;
+            }
+        }
+        
+        .message {
+            font-size: 36px;
+            font-weight: bold;
+            margin: 20px 0;
+            letter-spacing: 2px;
+            background: linear-gradient(to right, #00fbff, #ff0080);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 5px rgba(0, 251, 255, 0.5),
+                         0 0 10px rgba(0, 251, 255, 0.3);
+            animation: text-flicker 3s infinite alternate;
+        }
+        
+        @keyframes text-flicker {
+            0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
+                text-shadow: 0 0 5px #00fbff,
+                             0 0 10px #00fbff,
+                             0 0 15px #00fbff,
+                             0 0 20px #ff0080,
+                             0 0 35px #ff0080,
+                             0 0 40px #ff0080;
+                opacity: 1;
+            }
+            20%, 24%, 55% {
+                text-shadow: none;
+                opacity: 0.9;
+            }
+        }
+        
+        .subtitle {
+            font-size: 18px;
+            color: rgba(255, 255, 255, 0.7);
+            margin-top: 20px;
+            text-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+        }
+        
+        .circuit-lines {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .circuit {
+            position: absolute;
+            background: linear-gradient(90deg, transparent, #00fbff, transparent);
+            opacity: 0.3;
+        }
+        
+        .circuit:nth-child(1) {
+            top: 20%;
+            left: 10%;
+            width: 80%;
+            height: 2px;
+            animation: circuit-glow 4s infinite alternate;
+        }
+        
+        .circuit:nth-child(2) {
+            top: 40%;
+            left: 5%;
+            width: 90%;
+            height: 1px;
+            animation: circuit-glow 3s infinite alternate-reverse;
+        }
+        
+        .circuit:nth-child(3) {
+            top: 60%;
+            left: 15%;
+            width: 70%;
+            height: 2px;
+            animation: circuit-glow 5s infinite alternate;
+        }
+        
+        .circuit:nth-child(4) {
+            top: 10%;
+            left: 30%;
+            width: 2px;
+            height: 80%;
+            animation: circuit-glow 6s infinite alternate-reverse;
+        }
+        
+        .circuit:nth-child(5) {
+            top: 15%;
+            left: 70%;
+            width: 1px;
+            height: 70%;
+            animation: circuit-glow 4.5s infinite alternate;
+        }
+        
+        @keyframes circuit-glow {
+            0% {
+                opacity: 0.1;
+                box-shadow: 0 0 5px #00fbff;
+            }
+            100% {
+                opacity: 0.5;
+                box-shadow: 0 0 20px #00fbff, 0 0 30px #ff0080;
+            }
+        }
+        
+        .controls {
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+        
+        .btn {
+            background: rgba(0, 0, 0, 0.5);
+            color: white;
+            border: 1px solid #00fbff;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+            outline: none;
+        }
+        
+        .btn:hover {
+            background: rgba(0, 251, 255, 0.2);
+            box-shadow: 0 0 10px #00fbff;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 100;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background: #0a0a14;
+            padding: 30px;
+            border-radius: 10px;
+            border: 1px solid #ff0080;
+            box-shadow: 0 0 30px #ff0080;
+            max-width: 500px;
+            text-align: center;
+        }
+        
+        .modal-message {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: #00fbff;
+            text-shadow: 0 0 10px #00fbff;
+        }
+        
+        .close-btn {
+            background: rgba(255, 0, 128, 0.3);
+            color: white;
+            border: 1px solid #ff0080;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .message {
+                font-size: 28px;
+            }
+            
+            .crown {
+                font-size: 40px;
+            }
+            
+            .subtitle {
+                font-size: 16px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .message {
+                font-size: 22px;
+            }
+            
+            .card {
+                padding: 20px;
+            }
+            
+            .controls {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <div class="crown">♔</div>
+            <h1 class="message">Happy Birthday to the Coolest Brother RAHUL KANNAN</h1>
+            <p class="subtitle">May your day be as awesome as you are!</p>
+            
+            <div class="circuit-lines">
+                <div class="circuit"></div>
+                <div class="circuit"></div>
+                <div class="circuit"></div>
+                <div class="circuit"></div>
+                <div class="circuit"></div>
+            </div>
+            
+            <div class="controls">
+                <button class="btn" id="playBtn">Play Animation</button>
+                <button class="btn" id="messageBtn">Special Message</button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="modal" id="messageModal">
+        <div class="modal-content">
+            <p class="modal-message">Wishing you an amazing birthday filled with joy, laughter, and all things awesome! You're the best brother anyone could ask for! 🎮🎉</p>
+            <button class="close-btn" id="closeBtn">Close</button>
+        </div>
+    </div>
+
+    <script>
+        // DOM elements
+        const playBtn = document.getElementById('playBtn');
+        const messageBtn = document.getElementById('messageBtn');
+        const messageModal = document.getElementById('messageModal');
+        const closeBtn = document.getElementById('closeBtn');
+        const messageElement = document.querySelector('.message');
+        const crownElement = document.querySelector('.crown');
+        const circuits = document.querySelectorAll('.circuit');
+        
+        // Animation state
+        let isAnimating = false;
+        
+        // Play animation button handler
+        playBtn.addEventListener('click', function() {
+            if (isAnimating) {
+                // Reset animations
+                messageElement.style.animation = 'text-flicker 3s infinite alternate';
+                crownElement.style.animation = 'crown-pulse 2s infinite alternate';
+                circuits.forEach(circuit => {
+                    circuit.style.animationPlayState = 'running';
+                });
+                playBtn.textContent = 'Pause Animation';
+            } else {
+                // Pause animations
+                messageElement.style.animation = 'none';
+                crownElement.style.animation = 'none';
+                circuits.forEach(circuit => {
+                    circuit.style.animationPlayState = 'paused';
+                });
+                playBtn.textContent = 'Play Animation';
+            }
+            isAnimating = !isAnimating;
+        });
+        
+        // Show message modal
+        messageBtn.addEventListener('click', function() {
+            messageModal.style.display = 'flex';
+        });
+        
+        // Close message modal
+        closeBtn.addEventListener('click', function() {
+            messageModal.style.display = 'none';
+        });
+        
+        // Close modal if clicked outside
+        window.addEventListener('click', function(event) {
+            if (event.target === messageModal) {
+                messageModal.style.display = 'none';
+            }
+        });
+        
+        // Add some random flickering to circuits for more cyberpunk effect
+        setInterval(() => {
+            circuits.forEach(circuit => {
+                if (Math.random() > 0.7) {
+                    circuit.style.opacity = Math.random() * 0.5 + 0.1;
+                }
+            });
+        }, 300);
+    </script>
+</body>
+</html>
